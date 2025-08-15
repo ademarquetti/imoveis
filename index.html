@@ -21,12 +21,24 @@
                     <option value="">Selecione</option>
                     <option value="casa">Casa</option>
                     <option value="apartamento">Apartamento</option>
+                    <option value="sobrado">Sobrado</option>
                     <option value="terreno">Terreno</option>
                     <option value="comercial">Comercial</option>
+                    <option value="fazenda">Fazenda</option>
+                    <option value="chacara">Chácara</option>
                 </select>
 
-                <label for="address">Endereço:</label>
-                <input type="text" id="address" name="address" required>
+                <label for="street">Rua:</label>
+                <input type="text" id="street" name="street" required>
+
+                <label for="number">Número:</label>
+                <input type="text" id="number" name="number">
+
+                <label for="neighborhood">Bairro:</label>
+                <input type="text" id="neighborhood" name="neighborhood">
+
+                <label for="city">Cidade:</label>
+                <input type="text" id="city" name="city" required>
 
                 <label for="bedrooms">Número de Quartos:</label>
                 <input type="number" id="bedrooms" name="bedrooms" min="0">
@@ -52,8 +64,20 @@
                 <label for="email">Email:</label>
                 <input type="email" id="email" name="email" required>
 
+                <label for="images">Imagens do Imóvel (até 20):</label>
+                <input type="file" id="images" name="images" accept="image/*" multiple="multiple" max="20">
+
                 <button type="submit">Cadastrar Imóvel</button>
             </form>
+        </section>
+
+        <section id="confirmation-section" style="display:none;">
+            <h2>Confirme os Dados do Imóvel</h2>
+            <div id="confirmation-data"></div>
+            <div class="button-group">
+                <button type="button" id="edit-button">Editar</button>
+                <button type="button" id="confirm-button">Confirmar e Enviar</button>
+            </div>
         </section>
     </main>
     <footer>
@@ -63,51 +87,144 @@
 </html>
 
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('property-form');
+<scriptdocument.addEventListener(\'DOMContentLoaded\', function() {const form = document.getElementById(\'property-form\');
+    const confirmationSection = document.getElementById(\'confirmation-section\');
+    const confirmationData = document.getElementById(\'confirmation-data\');
+    const editButton = document.getElementById(\'edit-button\');
+    const confirmButton = document.getElementById(\'confirm-button\');
+
+    let formDataGlobal = {}; // Para armazenar os dados do formulário temporariamente
     
-    form.addEventListener('submit', function(e) {
+    form.addEventListener(\'submit\', function(e) {
         e.preventDefault();
         
         // Coleta os dados do formulário
-        const formData = new FormData(form);
-        const data = {};
+        const currentFormData = new FormData(form);
+        formDataGlobal = {};
         
-        for (let [key, value] of formData.entries()) {
-            data[key] = value;
-        }
-        
-        // Simula o envio dos dados
-        alert('Obrigado! Seu imóvel foi cadastrado com sucesso. Entraremos em contato em breve!');
-        
-        // Limpa o formulário
-        form.reset();
+        currentFormData.forEach((value, key) => {
+            formDataGlobal[key] = value;
+        });
+
+        // Exibe os dados para confirmação
+        displayConfirmation(formDataGlobal);
+
+        // Esconde o formulário e mostra a seção de confirmação
+        form.closest(\'section\').style.display = \'none\';
+        confirmationSection.style.display = \'block\';
     });
+
+    editButton.addEventListener(\'click\', function() {
+        // Esconde a seção de confirmação e mostra o formulário
+        confirmationSection.style.display = \'none\';
+        form.closest(\'section\').style.display = \'block\';
+    });
+
+    confirmButton.addEventListener(\'click\', function() {
+        // Aqui você enviaria os dados para o Formspree ou outro backend
+        // Por enquanto, vamos simular o envio e resetar o formulário
+        alert(\'Obrigado! Seu imóvel foi cadastrado com sucesso. Entraremos em contato em breve!\');
+        form.reset();
+        confirmationSection.style.display = \'none\';
+        form.closest(\'section\').style.display = \'block\';
+    });
+
+    function displayConfirmation(data) {
+        let html = \'\';
+        html += \'<p><strong>Tipo de Imóvel:</strong> \' + (data[\'property-type\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Rua:</strong> \' + (data[\'street\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Número:</strong> \' + (data[\'number\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Bairro:</strong> \' + (data[\'neighborhood\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Cidade:</strong> \' + (data[\'city\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Quartos:</strong> \' + (data[\'bedrooms\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Banheiros:</strong> \' + (data[\'bathrooms\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Área (m²):</strong> \' + (data[\'area\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Preço (R$):</strong> \' + (data[\'price\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Descrição:</strong> \' + (data[\'description\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Nome:</strong> \' + (data[\'owner-name\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Telefdocument.addEventListener(\'DOMContentLoaded\', function() {
+    const form = document.getElementById(\'property-form\');
+    const confirmationSection = document.getElementById(\'confirmation-section\');
+    const confirmationData = document.getElementById(\'confirmation-data\');
+    const editButton = document.getElementById(\'edit-button\');
+    const confirmButton = document.getElementById(\'confirm-button\');
+
+    let formDataGlobal = {}; // Para armazenar os dados do formulário temporariamente
+    
+    form.addEventListener(\'submit\', function(e) {
+        e.preventDefault();
+        
+        // Coleta os dados do formulário
+        const currentFormData = new FormData(form);
+        formDataGlobal = {};
+        
+        currentFormData.forEach((value, key) => {
+            formDataGlobal[key] = value;
+        });
+
+        // Exibe os dados para confirmação
+        displayConfirmation(formDataGlobal);
+
+        // Esconde o formulário e mostra a seção de confirmação
+        form.closest(\'section\').style.display = \'none\';
+        confirmationSection.style.display = \'block\';
+    });
+
+    editButton.addEventListener(\'click\', function() {
+        // Esconde a seção de confirmação e mostra o formulário
+        confirmationSection.style.display = \'none\';
+        form.closest(\'section\').style.display = \'block\';
+    });
+
+    confirmButton.addEventListener(\'click\', function() {
+        // Aqui você enviaria os dados para o Formspree ou outro backend
+        // Por enquanto, vamos simular o envio e resetar o formulário
+        alert(\'Obrigado! Seu imóvel foi cadastrado com sucesso. Entraremos em contato em breve!\');
+        form.reset();
+        confirmationSection.style.display = \'none\';
+        form.closest(\'section\').style.display = \'block\';
+    });
+
+    function displayConfirmation(data) {
+        let html = \'\';
+        html += \'<p><strong>Tipo de Imóvel:</strong> \' + (data[\'property-type\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Rua:</strong> \' + (data[\'street\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Número:</strong> \' + (data[\'number\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Bairro:</strong> \' + (data[\'neighborhood\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Cidade:</strong> \' + (data[\'city\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Quartos:</strong> \' + (data[\'bedrooms\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Banheiros:</strong> \' + (data[\'bathrooms\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Área (m²):</strong> \' + (data[\'area\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Preço (R$):</strong> \' + (data[\'price\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Descrição:</strong> \' + (data[\'description\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Nome:</strong> \' + (data[\'owner-name\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Telefone:</strong> \' + (data[\'phone\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Email:</strong> \' + (data[\'email\'] || \'N/A\') + \'</p>\';
+        html += \'<p><strong>Imagens:</strong> \' + (data[\'images\'] ? data[\'images\'].name : \'Nenhuma imagem selecionada\') + \'</p>\';
+        confirmationData.innerHTML = html;
+    }
     
     // Adiciona máscara para telefone
-    const phoneInput = document.getElementById('phone');
-    phoneInput.addEventListener('input', function(e) {
-        let value = e.target.value.replace(/\D/g, '');
+    const phoneInput = document.getElementById(\'phone\');
+    phoneInput.addEventListener(\'input\', function(e) {
+        let value = e.target.value.replace(/\\D/g, \'\');
         if (value.length <= 11) {
-            value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            value = value.replace(/(\\d{2})(\\d{5})(\\d{4})/, \'($1) $2-$3\');
             if (value.length < 14) {
-                value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+                value = value.replace(/(\\d{2})(\\d{4})(\\d{4})/, \'($1) $2-$3\');
             }
         }
         e.target.value = value;
     });
     
     // Adiciona formatação para preço
-    const priceInput = document.getElementById('price');
-    priceInput.addEventListener('input', function(e) {
-        let value = e.target.value.replace(/\D/g, '');
-        value = (value / 100).toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
+    const priceInput = document.getElementById(\'price\');
+    priceInput.addEventListener(\'input\', function(e) {
+        let value = e.target.value.replace(/\\D/g, \'\');
+        value = (value / 100).toLocaleString(\'pt-BR\', {
+            style: \'currency\',
+            currency: \'BRL\'
         });
         e.target.value = value;
     });
 });
-</script>
-
