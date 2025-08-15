@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Imóveis para Venda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Ademar Marquetti Imóveis" id="logo">
+        <h1>Ademar Marquetti - Corretor de Imóveis</h1>
+        <h2>Cadastre seu Imóvel para Venda</h2>
+    </header>
+    <main>
+        <section id="form-section">
+            <p>Preencha o formulário abaixo para cadastrar seu imóvel e colocá-lo à venda conosco. Entraremos em contato em breve!</p>
+            <form id="property-form">
+                <label for="property-type">Tipo de Imóvel:</label>
+                <select id="property-type" name="property-type" required>
+                    <option value="">Selecione</option>
+                    <option value="casa">Casa</option>
+                    <option value="apartamento">Apartamento</option>
+                    <option value="terreno">Terreno</option>
+                    <option value="comercial">Comercial</option>
+                </select>
+
+                <label for="address">Endereço:</label>
+                <input type="text" id="address" name="address" required>
+
+                <label for="bedrooms">Número de Quartos:</label>
+                <input type="number" id="bedrooms" name="bedrooms" min="0">
+
+                <label for="bathrooms">Número de Banheiros:</label>
+                <input type="number" id="bathrooms" name="bathrooms" min="0">
+
+                <label for="area">Área (m²):</label>
+                <input type="number" id="area" name="area" min="0" step="any">
+
+                <label for="price">Preço (R$):</label>
+                <input type="number" id="price" name="price" min="0" step="any">
+
+                <label for="description">Descrição:</label>
+                <textarea id="description" name="description" rows="5"></textarea>
+
+                <label for="owner-name">Seu Nome:</label>
+                <input type="text" id="owner-name" name="owner-name" required>
+
+                <label for="phone">Telefone:</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <button type="submit">Cadastrar Imóvel</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Ademar Marquetti Imóveis. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('property-form');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Coleta os dados do formulário
+        const formData = new FormData(form);
+        const data = {};
+        
+        for (let [key, value] of formData.entries()) {
+            data[key] = value;
+        }
+        
+        // Simula o envio dos dados
+        alert('Obrigado! Seu imóvel foi cadastrado com sucesso. Entraremos em contato em breve!');
+        
+        // Limpa o formulário
+        form.reset();
+    });
+    
+    // Adiciona máscara para telefone
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length <= 11) {
+            value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            if (value.length < 14) {
+                value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+            }
+        }
+        e.target.value = value;
+    });
+    
+    // Adiciona formatação para preço
+    const priceInput = document.getElementById('price');
+    priceInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        value = (value / 100).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+        e.target.value = value;
+    });
+});
+</script>
+
